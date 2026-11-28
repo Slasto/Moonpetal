@@ -41,10 +41,6 @@ body.theme-dark {
     --titlebar-background: #0a0a0a;
     --titlebar-background-focused: #0e0e0e;
     --tab-container-background: #0a0a0a;
-
-    --text-normal: #c6d0f5;
-    --text-muted: #a5adce;
-    --text-faint: #737994;
 }
 
 body.theme-light {
