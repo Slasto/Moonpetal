@@ -65,7 +65,6 @@ body.theme-light {
     --accent-h: 233;
     --accent-s: 64%;
     --accent-l: 56%;
-    --text-on-accent: #ffffff;
 
     /* Sfondi Light (Soft Paper) */
     --background-primary: #eff1f5;
@@ -87,7 +86,7 @@ body.theme-light {
 }
 
 /* ---------- IMPOSTAZIONI CONDIVISE ---------- */
-body {
+:is(body.theme-dark, body.theme-light) {
     --font-text-theme: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
     --font-interface-theme: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
     --font-monospace-theme: "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, monospace;
@@ -170,7 +169,6 @@ body {
     --list-marker-color: rgb(var(--cp-lavender));
     --list-marker-color-hover: rgb(var(--cp-pink));
     --checkbox-color: rgb(var(--cp-green));
-    --checkbox-color-hover: rgb(var(--cp-green));
     --checklist-done-color: var(--text-faint);
     --hr-color: rgba(var(--cp-gray), 0.5);
     --table-header-color: var(--text-accent);
@@ -178,12 +176,23 @@ body {
     --table-header-background: rgba(var(--cp-lavender), 0.08);
     --table-header-background-hover: rgba(var(--cp-lavender), 0.12);
     --table-row-alt-background: rgba(var(--cp-lavender), 0.04);
-    --scrollbar-bg: transparent;
     --scrollbar-thumb-bg: rgba(var(--cp-gray), 0.25);
     --scrollbar-active-thumb-bg: rgba(var(--cp-gray), 0.5);
 }
 
-/* Grassetto + Corsivo combinato (non gestito nativamente da variabili) */
+/* Grassetto e Corsivo (anche dentro le citazioni) */
+.markdown-rendered strong,
+.markdown-source-view .cm-strong,
+.markdown-source-view .cm-quote.cm-strong {
+    color: var(--bold-color);
+}
+
+.markdown-rendered em,
+.markdown-source-view .cm-em,
+.markdown-source-view .cm-quote.cm-em {
+    color: var(--italic-color);
+}
+
 .markdown-rendered strong em,
 .markdown-rendered em strong {
     color: var(--bold-color);
@@ -192,7 +201,8 @@ body {
     padding: 0 2px;
 }
 
-.markdown-source-view .cm-strong.cm-em {
+.markdown-source-view .cm-strong.cm-em,
+.markdown-source-view .cm-quote.cm-strong.cm-em {
     color: var(--bold-color);
     background: color-mix(in srgb, var(--bold-color) 15%, transparent);
     border-radius: 3px;
@@ -204,6 +214,21 @@ body {
 }
 
 /* ---------- CALLOUTS ---------- */
+.callout {
+    background-color: rgba(var(--callout-color, var(--cp-blue)), 0.10);
+    border: none;
+    border-left: 4px solid rgb(var(--callout-color, var(--cp-blue)));
+}
+
+.callout-title {
+    color: rgb(var(--callout-color, var(--cp-blue)));
+}
+
+body.theme-light .callout-title,
+body.theme-light .callout-icon svg {
+    color: color-mix(in srgb, rgb(var(--callout-color, var(--cp-blue))) 70%, black);
+}
+
 .callout[data-callout="note"] {
     --callout-color: var(--cp-blue);
 }
@@ -248,22 +273,7 @@ body {
     --callout-color: var(--cp-gray);
 }
 
-.callout {
-    background-color: rgba(var(--callout-color, var(--cp-blue)), 0.10);
-    border: none;
-    border-left: 4px solid rgb(var(--callout-color, var(--cp-blue)));
-}
-
-.callout-title {
-    color: rgb(var(--callout-color, var(--cp-blue)));
-}
-
-body.theme-light .callout-title,
-body.theme-light .callout-icon svg {
-    color: color-mix(in srgb, rgb(var(--callout-color, var(--cp-blue))) 70%, black);
-}
-
-/* ---------- FORME DELLE ICONE (SVG Lucide inline) ---------- */
+/* ---------- FILE EXPLORER (SVG Lucide inline) ---------- */
 .nav-files-container {
     --i-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'/%3E%3C/svg%3E");
     --i-folder-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2'/%3E%3C/svg%3E");
@@ -276,7 +286,6 @@ body.theme-light .callout-icon svg {
     --i-base: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18'/%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3Cpath d='M3 9h18'/%3E%3Cpath d='M3 15h18'/%3E%3C/svg%3E");
 }
 
-/* Box condiviso per le icone del file explorer */
 .nav-files-container .nav-folder-title-content,
 .nav-files-container .nav-file-title-content {
     position: relative;
@@ -298,52 +307,52 @@ body.theme-light .callout-icon svg {
 }
 
 /* Cartelle (aperte / chiuse) */
-.nav-folder-title-content::before {
+.nav-files-container .nav-folder-title-content::before {
     --icon: var(--i-folder-open);
     --ic: rgb(var(--cp-yellow));
 }
 
-.nav-folder.is-collapsed>.nav-folder-title .nav-folder-title-content::before {
+.nav-files-container .nav-folder.is-collapsed>.nav-folder-title .nav-folder-title-content::before {
     --icon: var(--i-folder);
 }
 
 /* File per estensione */
-.nav-file-title-content::before {
+.nav-files-container .nav-file-title-content::before {
     --icon: var(--i-file);
     --ic: rgb(var(--cp-gray));
 }
 
-.nav-file-title[data-path$=".md" i] .nav-file-title-content::before {
+.nav-files-container .nav-file-title[data-path$=".md" i] .nav-file-title-content::before {
     --icon: var(--i-md);
     --ic: rgb(var(--cp-lavender));
 }
 
-.nav-file-title[data-path$=".pdf" i] .nav-file-title-content::before {
+.nav-files-container .nav-file-title[data-path$=".pdf" i] .nav-file-title-content::before {
     --icon: var(--i-file);
     --ic: rgb(var(--cp-red));
 }
 
-.nav-file-title:is([data-path$=".png" i], [data-path$=".jpg" i], [data-path$=".jpeg" i], [data-path$=".gif" i], [data-path$=".svg" i], [data-path$=".bmp" i], [data-path$=".webp" i], [data-path$=".avif" i]) .nav-file-title-content::before {
+.nav-files-container .nav-file-title:is([data-path$=".png" i], [data-path$=".jpg" i], [data-path$=".jpeg" i], [data-path$=".gif" i], [data-path$=".svg" i], [data-path$=".bmp" i], [data-path$=".webp" i], [data-path$=".avif" i]) .nav-file-title-content::before {
     --icon: var(--i-image);
     --ic: rgb(var(--cp-green));
 }
 
-.nav-file-title:is([data-path$=".mp3" i], [data-path$=".wav" i], [data-path$=".m4a" i], [data-path$=".ogg" i], [data-path$=".3gp" i], [data-path$=".flac" i]) .nav-file-title-content::before {
+.nav-files-container .nav-file-title:is([data-path$=".mp3" i], [data-path$=".wav" i], [data-path$=".m4a" i], [data-path$=".ogg" i], [data-path$=".3gp" i], [data-path$=".flac" i]) .nav-file-title-content::before {
     --icon: var(--i-audio);
     --ic: rgb(var(--cp-peach));
 }
 
-.nav-file-title:is([data-path$=".mp4" i], [data-path$=".webm" i], [data-path$=".ogv" i], [data-path$=".mov" i], [data-path$=".mkv" i]) .nav-file-title-content::before {
+.nav-files-container .nav-file-title:is([data-path$=".mp4" i], [data-path$=".webm" i], [data-path$=".ogv" i], [data-path$=".mov" i], [data-path$=".mkv" i]) .nav-file-title-content::before {
     --icon: var(--i-video);
     --ic: rgb(var(--cp-mauve));
 }
 
-.nav-file-title[data-path$=".canvas" i] .nav-file-title-content::before {
+.nav-files-container .nav-file-title[data-path$=".canvas" i] .nav-file-title-content::before {
     --icon: var(--i-canvas);
     --ic: rgb(var(--cp-teal));
 }
 
-.nav-file-title[data-path$=".base" i] .nav-file-title-content::before {
+.nav-files-container .nav-file-title[data-path$=".base" i] .nav-file-title-content::before {
     --icon: var(--i-base);
     --ic: rgb(var(--cp-sapphire));
 }
