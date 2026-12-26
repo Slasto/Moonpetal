@@ -1,125 +1,128 @@
-## Heading 1 (H1)
+## Heading 2 (H2)
 
-### Heading 2 (H2)
+### Heading 3 (H3)
 
-#### Heading 3 (H3)
+#### Heading 4 (H4)
 
-##### Heading 4 (H4)
-
-###### Heading 5 (H5)
+##### Heading 5 (H5)
 
 ###### Heading 6 (H6)
 
-### Text and Styles
-Normal example text, with **bold text**, *italic text*, and ***bold and italic text together***. Here there is also ~~strikethrough text~~, ==highlighted text==, and `inline code`.
+---
+
+## Text and Styles
+Normal example text, with *italic text*, **bold text**, and ***bold and italic text*** together. Here there is also ~~strikethrough text~~, ==highlighted text==, and `inline code`.
 
 A longer paragraph to evaluate readability, line height, and fonts: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
 
-### Links
-* Internal link: [[Theme Test]]
-* Internal link with alias: [[Theme Test|link alias]]
-* Link to a non-existent note: [[Non-existent note]]
-* External link: [Obsidian Website](https://obsidian.md)
-* Simple URL: <https://obsidian.md>
-* Heading link: [[#Quotes]]
+- ==**bold evidenziato**==, ==*italic evidenziato*==, ==***bold+italic evidenziato***==
+- **==*bold esterno + italic evidenziato*==**, *==**italic esterno + bold evidenziato**==*
 
-### Quotes
+---
+
+## Links
+- Link to a non-existent note: [[Non-existent note]]
+- Heading link: [[#Quotes]]
+1. External link: [Obsidian Website](https://obsidian.md)
+2. Internal link: [[File Title#Heading 1 (H1)]]
+3. Simple URL: <https://obsidian.md>
+- [ ] Task to do
+- [x] Completed task
+
+## Quotes
 
 > This is a simple quote.
-> Second line of the quote, with **bold** and *italic*.
-
-> Nested quote
+> Second line of the quote, with **bold**, *italic*, ***bold+italic***, `inline code` and ==***highlighted bold+italic***==.
 >
-> > Level two
+> > Level two with **bold**, *italic* and ***bold+italic***
 > >
-> > > Level three
+> > > Level three with ***bold+italic***
 
-### Callouts
+## Callouts
 
-> [!NOTE] Note
-> Content of the note callout with *italics* and a [link](https://obsidian.md).
+> [!note] Note
+> Content of the note callout with *italics*, `inline code` and a [link](https://obsidian.md).
 
-> [!ABSTRACT] Abstract / Summary / TLDR
+> [!abstract] Abstract / Summary / TLDR
 > Short summary.
 
-> [!INFO] Info
+> [!info] Info
 > Useful information.
 
-> [!TODO] Todo
+> [!todo] Todo
 > Task to do.
 
-> [!TIP] Tip / Hint / Important
+> [!tip] Tip / Hint / Important
 > A helpful suggestion.
 
-> [!SUCCESS] Success / Check / Done
+> [!success] Success / Check / Done
 > Operation successful.
 
-> [!QUESTION] Question / Help / FAQ
+> [!question] Question / Help / FAQ
 > A question?
 
-> [!WARNING] Warning / Caution / Attention
+> [!warning] Warning / Caution / Attention
 > Pay attention to this.
 
-> [!FAILURE] Failure / Fail / Missing
+> [!failure] Failure / Fail / Missing
 > Something failed.
 
-> [!DANGER] Danger / Error
+> [!danger] Danger / Error
 > Danger!
 
-> [!BUG] Bug
+> [!bug] Bug
 > A bug to fix.
 
-> [!EXAMPLE] Example
+> [!example] Example
 > An example.
 
-> [!QUOTE] Quote / Cite
+> [!quote] Quote / Cite
 > A quote inside a callout.
 
-> [!NOTE]- Collapsible callout (closed)
+> [!custom] Custom
+> Non standard callout.
+
+> [!note]- Collapsible callout (closed)
 > Hidden content that opens with a click.
 
-> [!NOTE]+ Collapsible callout (open)
+> [!note]+ Collapsible callout (open)
 > Visible content that can be closed.
 
-### Lists
-* Bullet list item
-  * Sub-item
-    * Sub-sub-item
+## Table
 
-1. First numbered item
-2. Second item
-   1. Numbered sub-item
+| Column A | Column B | Column C |
+| --- | --- | --- |
+| **bold** | *italic* | ***bold+italic*** |
+| [external link](https://obsidian.md) | text | `code` |
 
-* [ ] Task to do
-* [x] Completed task
-
-### Table
-
-| Column A                             | Column B | Column C |
-| ------------------------------------ | -------- | -------- |
-| **bold**                             | *italic* | `code`   |
-| [external link](https://obsidian.md) | text     | text     |
-
-### Code Blocks
-Python:
+## Code Blocks
 ```python
-def greeting(name):
+@dataclass
+class Nota:
+    titolo: str = "Moonpetal"
+    priorita: int = 3
+    attiva: bool = True
+
+def greeting(name: str) -> str:
     # A comment
     return f"Hello, {name}!"
 
 print(greeting("world"))
 ```
 
-CSS:
-```css
-body {
-  color: #cdd6f4;
+```json
+{
+  "theme": "greige",
+  "wcag_aa": true,
+  "version": 5
 }
 ```
 
-### Tags and More
+## Tags and More
 #tag-example #other/sub-tag
 
-Footnote[^1] and inline formula $E = mc^2$.
-$$x(t) = e^{A(t-t_0)}x(t_0) + \int_{t_0}^{t} e^{A(t-\xi)}Bu(\xi-\tau_m)d\xi$$
-[^1]: This is the footnote.
+Inline formula $E = mc^2$.
+
+$$
+x(t) = e^{A(t-t_0)}x(t_0) + \int_{t_0}^{t} e^{A(t-\xi)}Bu(\xi-\tau_m)d\xi
+$$
