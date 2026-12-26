@@ -1,6 +1,6 @@
 /* ===================================================================
    MOONPETAL - soft, eye-friendly Obsidian theme
-   Palette adapted from Catppuccin (Frappe / Latte), MIT License.
+   Palette adapted from Catppuccin, MIT License.
    =================================================================== */
 
 /* ---------- PALETTE & THEME-SPECIFIC TOKENS ---------- */
@@ -34,57 +34,61 @@ body.theme-dark {
   --background-modifier-cover: rgba(0, 0, 0, 0.7);
   --modal-background: #141414;
 
-  --tint: var(--cp-lavender);
-  --bold-color: color-mix(in srgb, rgb(var(--cp-peach)) 94%, var(--background-primary));
-  --italic-color: color-mix(in srgb, rgb(var(--cp-yellow)) 85%, var(--background-primary));
-  --checklist-done-color: var(--text-faint);
-
   /* Obsidian default faint (#666) is only 3.3:1 on this background */
   --text-normal: #d4d4d4;
+  --text-muted: #a6a6a6;
   --text-faint: #808080;
+
+  --tint: var(--cp-lavender);
+  --checklist-done-color: var(--text-faint);
+  --tag-border-width: 0px;
+  --tag-border-color: transparent;
+  --tag-border-color-hover: transparent;
+  --code-border: none;
 }
 
 body.theme-light {
   /* Tuned to 84% for WCAG AA contrast on matte greige paper */
-  --cp-blue: 24, 81, 193;
-  --cp-sapphire: 17, 95, 118;
-  --cp-sky: 3, 95, 133;
-  --cp-teal: 15, 98, 102;
-  --cp-green: 34, 102, 23;
-  --cp-yellow: 127, 77, 7;
-  --cp-peach: 151, 59, 13;
-  --cp-red: 155, 33, 64;
-  --cp-mauve: 113, 47, 199;
-  --cp-lavender: 60, 76, 181;
-  --cp-pink: 148, 48, 123;
-  --cp-flamingo: 138, 66, 73;
-  --cp-gray: 86, 87, 105;
+--cp-blue: 45, 78, 163;        /* #2d4ea3 — h6, code-function */
+  --cp-sapphire: 17, 95, 118;  /* #115f76 — tag */
+  --cp-sky: 3, 95, 133;        /* #035f85 — code-operator, callout info */
+  --cp-teal: 22, 94, 104;      /* #165e68 — h5, code-property */
+  --cp-green: 36, 99, 52;      /* #246334 — h4, code-string, checkbox */
+  --cp-yellow: 125, 86, 8;     /* #7d5608 — h3, italic (mix 55%) */
+  --cp-peach: 163, 67, 20;     /* #a34314 — h2, bold (mix 60%) */
+  --cp-red: 158, 34, 53;       /* #9e2235 — h1, bold-italic (mix 65%) */
+  --cp-mauve: 107, 58, 125;    /* #6b3a7d — code-keyword */
+  --cp-lavender: 60, 76, 181;  /* #3c4cb5 — link, accent */
+  --cp-pink: 140, 29, 64;      /* #8c1d40 — hover, callout tip */
+  --cp-flamingo: 138, 66, 73;  /* #8a4249 */
+  --cp-gray: 86, 87, 105;      /* #565769 — commenti, punteggiatura */
 
   --accent-h: 232;
   --accent-s: 50%;
   --accent-l: 47%;
+  --text-on-accent: var(--background-primary);
 
-  /* Matte Stone / Greige - low glare */
-  --background-primary: #e4dfd6;
-  --background-primary-alt: #dad4c9;
-  --background-secondary: #dad4c9;
-  --background-secondary-alt: #cfc8bc;
-  --background-modifier-hover: rgba(71, 67, 60, 0.08);
-  --background-modifier-border: #c1b9aa;
-  --background-modifier-border-hover: #b2a998;
+  /* Warm off-white */
+--background-primary: #f1ede6;
+  --background-primary-alt: #e7e2d9;
+  --background-secondary: #e7e2d9;
+  --background-secondary-alt: #dcd6cb;
+  --background-modifier-hover: rgba(65, 61, 55, 0.07);
+  --background-modifier-border: #d0c9bc;
+  --background-modifier-border-hover: #bfb7a8;
   --background-modifier-cover: rgba(45, 41, 35, 0.45);
   --modal-background: var(--background-primary);
 
-  --text-normal: #47433c;
-  --text-muted: #58534a;
-  --text-faint: #655e53;
+  --text-normal: #413d37;
+  --text-muted: #565148;
+  --text-faint: #676157;
 
   --tint: 100, 90, 75;
-  --checklist-done-color: #676056;
+  --checklist-done-color: #6b655b;
   --tag-border-width: 1px;
   --tag-border-color: rgba(var(--cp-sapphire), 0.25);
   --tag-border-color-hover: rgba(var(--cp-sky), 0.45);
-  --code-border: 1px solid rgba(71, 67, 60, 0.14);
+  --code-border: 1px solid rgba(65, 61, 55, 0.14);
 }
 
 /* ---------- SHARED SETTINGS ---------- */
@@ -92,9 +96,6 @@ body.theme-light {
   --font-text-theme: "Inter", var(--font-default);
   --font-interface-theme: "Inter", var(--font-default);
   --font-monospace-theme: "JetBrains Mono", var(--font-monospace-default);
-
-  /* Reading comfort */
-  --line-height-normal: 1.60;
 
   /* Surface aliases */
   --background-modifier-form-field: var(--background-primary-alt);
@@ -110,7 +111,11 @@ body.theme-light {
   --h4-color: rgb(var(--cp-green));
   --h5-color: rgb(var(--cp-teal));
   --h6-color: rgb(var(--cp-blue));
-  --bold-italic-color: rgb(var(--cp-red));
+
+  --italic-color: color-mix(in srgb, rgb(var(--cp-yellow)) 55%, var(--text-normal));
+  --bold-color: color-mix(in srgb, rgb(var(--cp-peach)) 60%, var(--text-normal));
+  --bold-italic-color: color-mix(in srgb, rgb(var(--cp-red)) 65%, var(--text-normal));
+
   --callout-default: var(--cp-blue);
 
   /* Links */
@@ -140,14 +145,6 @@ body.theme-light {
   --text-error: rgb(var(--cp-red));
   --text-success: rgb(var(--cp-green));
 
-  /* Graph View */
-  --graph-line: rgba(var(--cp-gray), 0.35);
-  --graph-node: rgb(var(--cp-lavender));
-  --graph-node-unresolved: rgb(var(--cp-red));
-  --graph-node-focused: rgb(var(--cp-pink));
-  --graph-node-tag: rgb(var(--cp-sapphire));
-  --graph-node-attachment: rgb(var(--cp-green));
-
   /* Blockquotes */
   --blockquote-border-color: rgb(var(--cp-lavender));
   --blockquote-border-thickness: 3px;
@@ -155,7 +152,7 @@ body.theme-light {
   --blockquote-color: var(--text-muted);
   --blockquote-font-style: italic;
 
-  /* Code Syntax Highlighting (semantic, aligned across Prism & CM6) */
+  /* Code Syntax Tokens (shared across Reading/Prism & Edit/CM6) */
   --code-normal: var(--text-normal);
   --code-comment: rgb(var(--cp-gray));
   --code-punctuation: rgb(var(--cp-gray));
@@ -183,31 +180,9 @@ body.theme-light {
   --table-header-background: rgba(var(--tint), 0.08);
   --table-header-background-hover: rgba(var(--tint), 0.12);
   --table-row-alt-background: rgba(var(--tint), 0.04);
-  --scrollbar-thumb-bg: rgba(var(--cp-gray), 0.25);
-  --scrollbar-active-thumb-bg: rgba(var(--cp-gray), 0.5);
 }
 
-/* ---------- LIGHT MODE: VIVID HEADINGS & EMPHASIS ---------- */
-/* Saturated (not muddy) colors, all >= 4.5:1 on the greige paper. */
-body.theme-light {
-  --h1-color: #bd1239;
-  --h2-color: #b03508;
-  --h3-color: #8f5a00;
-  --h4-color: #0c7330;
-  --h5-color: #087068;
-  --h6-color: #1d4ed8;
-  --bold-color: #ae3409;
-  --italic-color: #a21caf;
-  --bold-italic-color: #be123c;
-  --h1-weight: 800;
-  --h2-weight: 700;
-  --h3-weight: 700;
-  --h4-weight: 700;
-  --h5-weight: 700;
-  --h6-weight: 700;
-}
-
-/* ---------- EMPHASIS, HIGHLIGHTS & CODE ---------- */
+/* ---------- EMPHASIS & BLOCKQUOTES ---------- */
 .markdown-rendered em,
 .markdown-source-view .cm-em,
 .markdown-source-view .cm-quote.cm-em {
@@ -226,7 +201,7 @@ body.theme-light {
   color: var(--bold-italic-color);
 }
 
-/* Light-mode blockquotes (inherit the darkened light-mode emphasis colors) */
+/* Light-mode blockquotes (inherit darkened light-mode emphasis colors) */
 body.theme-light .markdown-rendered blockquote strong,
 body.theme-light .markdown-source-view .cm-quote.cm-strong {
   color: var(--bold-color);
@@ -242,102 +217,24 @@ body.theme-light .markdown-source-view .cm-quote.cm-strong.cm-em {
   color: var(--bold-italic-color);
 }
 
-/* Light-mode ==highlights== with bold/italic (WCAG AA) */
-body.theme-light .markdown-rendered :is(mark strong, strong mark),
-body.theme-light .markdown-source-view.mod-cm6 .cm-highlight.cm-strong {
-  color: color-mix(in srgb, var(--bold-color) 88%, black);
-}
+/* ---------- CODE BLOCKS & SYNTAX HIGHLIGHTING ---------- */
+/* Containers & light-mode borders */
+body.theme-light {
+  & .markdown-rendered :is(:not(pre) > code, pre) {
+    border: var(--code-border);
+  }
 
-body.theme-light .markdown-rendered :is(mark em, em mark),
-body.theme-light .markdown-source-view.mod-cm6 .cm-highlight.cm-em {
-  color: color-mix(in srgb, var(--italic-color) 88%, black);
-}
+  & .cm-s-obsidian div.HyperMD-codeblock-bg {
+    border-inline: var(--code-border);
+  }
 
-body.theme-light .markdown-rendered :is(mark strong em, mark em strong, strong em mark, em strong mark, strong mark em, em mark strong),
-body.theme-light .markdown-source-view.mod-cm6 .cm-highlight.cm-strong.cm-em {
-  color: color-mix(in srgb, var(--bold-italic-color) 88%, black);
-}
+  & .cm-s-obsidian div.HyperMD-codeblock-begin-bg {
+    border-top: var(--code-border);
+  }
 
-/* Light-mode subtle borders on code blocks & reading-view inline code */
-body.theme-light .markdown-rendered :is(:not(pre) > code, pre) {
-  border: var(--code-border);
-}
-
-body.theme-light .cm-s-obsidian div.HyperMD-codeblock-bg {
-  border-inline: var(--code-border);
-}
-
-body.theme-light .cm-s-obsidian div.HyperMD-codeblock-begin-bg {
-  border-top: var(--code-border);
-}
-
-body.theme-light .cm-s-obsidian div.HyperMD-codeblock-end-bg {
-  border-bottom: var(--code-border);
-}
-
-/* Unified syntax highlighting: Reading (Prism.js) & Edit (CM6 legacy modes) */
-/* Order matters: .cm-string.cm-property -> teal, .cm-tag.cm-bracket -> gray. */
-:is(.markdown-rendered pre code, .markdown-source-view.mod-cm6 .HyperMD-codeblock) {
-  color: var(--code-normal);
-}
-
-:is(.markdown-rendered pre code, .markdown-source-view.mod-cm6 .HyperMD-codeblock) :is(.token.variable, .cm-variable, .cm-variable-2) {
-  color: var(--code-normal);
-}
-
-:is(.markdown-rendered pre code, .markdown-source-view.mod-cm6 .HyperMD-codeblock) :is(.token.comment, .token.prolog, .token.doctype, .token.cdata, .cm-comment) {
-  color: var(--code-comment);
-  font-style: italic;
-}
-
-:is(.markdown-rendered pre code, .markdown-source-view.mod-cm6 .HyperMD-codeblock) :is(.token.punctuation, .cm-punctuation, .cm-bracket, .cm-formatting-code-block) {
-  color: var(--code-punctuation);
-}
-
-:is(.markdown-rendered pre code, .markdown-source-view.mod-cm6 .HyperMD-codeblock) :is(.token.keyword, .cm-keyword) {
-  color: var(--code-keyword);
-}
-
-:is(.markdown-rendered pre code, .markdown-source-view.mod-cm6 .HyperMD-codeblock) :is(.token.function, .token.builtin, .cm-def, .cm-callee, .cm-builtin) {
-  color: var(--code-function);
-}
-
-:is(.markdown-rendered pre code, .markdown-source-view.mod-cm6 .HyperMD-codeblock) :is(.token.class-name, .token.namespace, .cm-type, .cm-variable-3) {
-  color: var(--code-type);
-}
-
-:is(.markdown-rendered pre code, .markdown-source-view.mod-cm6 .HyperMD-codeblock) :is(.token.string, .token.char, .token.attr-value, .token.inserted, .cm-string, .cm-string-2) {
-  color: var(--code-string);
-}
-
-:is(.markdown-rendered pre code, .markdown-source-view.mod-cm6 .HyperMD-codeblock) :is(.token.number, .token.boolean, .token.constant, .token.symbol, .cm-number, .cm-atom) {
-  color: var(--code-value);
-}
-
-:is(.markdown-rendered pre code, .markdown-source-view.mod-cm6 .HyperMD-codeblock) :is(.token.operator, .token.entity, .token.url, .cm-operator) {
-  color: var(--code-operator);
-}
-
-:is(.markdown-rendered pre code, .markdown-source-view.mod-cm6 .HyperMD-codeblock) :is(.token.property, .token.attr-name, .cm-property, .cm-attribute) {
-  color: var(--code-property);
-}
-
-:is(.markdown-rendered pre code, .markdown-source-view.mod-cm6 .HyperMD-codeblock) :is(.token.tag, .token.selector, .token.deleted, .cm-tag, .cm-qualifier, .cm-error) {
-  color: var(--code-tag);
-}
-
-/* Keep HTML/XML angle brackets muted on both engines (Prism nests .token.punctuation) */
-:is(.markdown-rendered pre code, .markdown-source-view.mod-cm6 .HyperMD-codeblock) :is(.token.tag .token.punctuation, .cm-tag.cm-bracket) {
-  color: var(--code-punctuation);
-}
-
-:is(.markdown-rendered pre code, .markdown-source-view.mod-cm6 .HyperMD-codeblock) :is(.token.important, .token.regex, .token.atrule, .token.decorator, .cm-meta, .cm-regexp) {
-  color: var(--code-important);
-}
-
-/* Dim brackets & URLs in edit mode */
-.markdown-source-view :is(.cm-formatting-link, .cm-formatting-link-string, .cm-string.cm-url) {
-  color: rgb(var(--cp-gray));
+  & .cm-s-obsidian div.HyperMD-codeblock-end-bg {
+    border-bottom: var(--code-border);
+  }
 }
 
 /* ---------- CALLOUTS ---------- */
