@@ -1,10 +1,9 @@
-# Moonpetal
-
-> This theme and its CSS files were generated with the assistance of AI.
-
 An Obsidian theme with a dark and a light mode. Dark mode puts pastel colors on a near-black background; light mode uses darker shades of the same hues on a warm, paper-like off-white. The palette is adapted from [Catppuccin](https://github.com/catppuccin/catppuccin).
 
 It is lightweight and minimal: a single CSS file of about 16 KB that mostly changes colors and leaves Obsidian's layout as it is.
+
+> This theme and its CSS files were generated with the assistance of AI.
+
 
 ## Screenshots
 
